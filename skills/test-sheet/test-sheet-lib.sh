@@ -168,7 +168,7 @@ ts_up() {
   done
   echo
   if [ -n "$TS_VITE_BAD" ]; then
-    echo "Service '$service' still serves a broken Vite after one restart: $TS_VITE_BAD." >&2
+    echo "Service '$service' still serves a broken Vite after one restart: $TS_VITE_BAD. By hand: wtm run $branch -- docker compose restart $service" >&2
   fi
   echo "The stack did not get ready on $TS_URL in $((TS_TIMEOUT_SECONDS / 60)) min (last: $code)." >&2
   echo "Send this output to whoever prepared the sheet; \`wtm remove $branch\` cleans up." >&2
@@ -460,7 +460,7 @@ EOF
   if out="$(PATH="$dir:$PATH" WTM_KEEP_BROKEN=1 TS_TIMEOUT_SECONDS=3 TS_POLL_SECONDS=0 TS_NO_OPEN=1 bash "$dir/test-setup.sh" 2>&1)"; then
     echo "FAIL vite still broken should stop"; fail=1
   fi
-  grep -q "^Service 'web' still serves a broken Vite after one restart: http://web.x.localhost:1/node_modules/.vite/deps/react.js?v=1a 504\.$" <<<"$out" || { echo "FAIL vite stop line: $out"; fail=1; }
+  grep -q "^Service 'web' still serves a broken Vite after one restart: http://web.x.localhost:1/node_modules/.vite/deps/react.js?v=1a 504\. By hand: wtm run .* -- docker compose restart web$" <<<"$out" || { echo "FAIL vite stop line: $out"; fail=1; }
   [ "$(grep -c 'docker compose restart web$' "$dir/wtm.log")" = 1 ] || { echo "FAIL vite restart should stay once"; fail=1; }
   rm -f "$dir/vite-broken"
 
