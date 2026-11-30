@@ -71,21 +71,31 @@ ts_foreign_worktree() {
 
 # Vite's dependency optimizer can crash once at start (an install rewriting node_modules
 # under it) and then answers 504 on every /node_modules/.vite/deps/* for good, while the
-# pages still answer 200. Reads the page's entry module and requires 200 on up to 3 of its
-# prebundled imports. On failure sets TS_VITE_BAD to "<url> <code>". No entry module or no
-# such import (not a Vite page): nothing to check.
+# pages still answer 200. Reads the page's entry module, then the local modules it imports
+# (up to 3: an entry often only does `import("./bootstrap")`), and requires 200 on all of
+# them and on up to 4 of their prebundled imports, with the ?v= hash as served. On failure
+# sets TS_VITE_BAD to "<url> <code>". No entry module (not a Vite page): nothing to check.
 ts_vite_check() {
-  local entry out code path
+  local entry out body code path mod mods deps=""
   TS_VITE_BAD=""
   entry="$(curl -s -m 5 "$TS_URL" | grep -oE '<script[^>]*type="module"[^>]*src="/[^@"][^"]*"' | head -n 1 | sed 's/.*src="//; s/"$//' || true)"
   [ -z "$entry" ] && return 0
-  out="$(curl -s -m 10 -w '\n%{http_code}' "$TS_BASE$entry" || true)"
-  code="${out##*$'\n'}"
-  if [ "$code" != 200 ]; then
-    TS_VITE_BAD="$TS_BASE$entry ${code:-000}"
-    return 1
-  fi
-  for path in $(printf '%s' "${out%$'\n'*}" | grep -oE '/node_modules/\.vite/deps/[A-Za-z0-9_./@-]+(\?[A-Za-z0-9=&_.-]+)?' | sort -u | head -n 3 || true); do
+  mods="$entry"
+  while [ -n "$mods" ]; do
+    mod="${mods%% *}"
+    [ "$mods" = "$mod" ] && mods="" || mods="${mods#* }"
+    out="$(curl -s -m 10 -w '\n%{http_code}' "$TS_BASE$mod" || true)"
+    code="${out##*$'\n'}"
+    if [ "$code" != 200 ]; then
+      TS_VITE_BAD="$TS_BASE$mod ${code:-000}"
+      return 1
+    fi
+    body="${out%$'\n'*}"
+    deps="$deps $(printf '%s' "$body" | grep -oE '/node_modules/\.vite/deps/[A-Za-z0-9_./@-]+(\?[A-Za-z0-9=&_.-]+)?' || true)"
+    # Only the entry's own imports are followed: one level, no crawl.
+    [ "$mod" = "$entry" ] && mods="$(printf '%s' "$body" | grep -oE '"/[A-Za-z][A-Za-z0-9_./-]*\.(tsx?|jsx?|mjs|vue|svelte)(\?[A-Za-z0-9=&_.-]+)?"' | tr -d '"' | grep -v '^/node_modules/' | sort -u | head -n 3 | tr '\n' ' ' || true)"
+  done
+  for path in $(printf '%s\n' $deps | sort -u | head -n 4); do
     code="$(curl -s -o /dev/null -m 10 -w '%{http_code}' "$TS_BASE$path" || true)"
     if [ "$code" != 200 ]; then
       TS_VITE_BAD="$TS_BASE$path ${code:-000}"
@@ -370,7 +380,8 @@ case "$url" in
     if [ -f "$d/vite-broken" ]; then code=504
     elif [ -f "$d/vite-blip" ]; then rm -f "$d/vite-blip"; code=504
     fi ;;
-  */src/main.tsx) body='import r from "/node_modules/.vite/deps/react.js?v=1a";' ;;
+  */src/main.tsx) body='void import("/src/bootstrap.tsx?t=1");' ;;
+  */src/bootstrap.tsx*) body='import r from "/node_modules/.vite/deps/react.js?v=1a";' ;;
   */login)
     if [ -n "$o" ]; then
       n=$(cat "$d/n" 2>/dev/null || echo 0); echo $((n + 1)) >"$d/n"
