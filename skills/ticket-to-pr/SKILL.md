@@ -193,6 +193,8 @@ The risks: what the plan assumes without having checked it, a migration, a file 
 
 The plan also says how the work ships: **one pull request per 800 changed lines at most**, migrations and generated files aside. Over that, cut it into stacked PRs along the milestones (foundation first, following the `overlapping-prs` skill of this plugin), each one reviewable alone and working once merged alone: a code, key, field or route a PR renames is followed by every reader of it in the same PR, and a test or a fix a PR leaves to another one is named in both bodies and checked there before either merges. Review findings grow with PR size, much faster than its line count: a single PR is kept above the limit only when the user says so at GATE 2.
 
+Public names (package names, exported types, the language of identifiers) are settled in the plan, before the first push of a stack: renaming after a stack is open costs every PR in it.
+
 The plan ends with `## Choices to validate` (the project may give the heading in its own language), once the reader has seen what the plan does and why: at most five choices the planning raised that belong to the user rather than to you, and that GATE 1 did not settle. A choice of business rule or of permission, a contradiction with a locked decision, the scope, what an end user sees, where the fix lives: each is put to the user, never settled in the plan. One numbered item each, its subject in bold, then `(a) …; (b) …` and `Reco: (a)` with its reason in one line, the consequence the end user would see, and the business rule it rests on, cited; a board that reads this shape asks them as buttons. Write the milestones for the recommended options; at GATE 2, a choice made against a recommendation rewrites the milestones it touches. Most plans have none: one line under the heading says so, and it is a good answer. Never make up an option to fill the section, and leave out the choices nobody would argue about: a choice with a straw man in it costs the user a decision for nothing.
 
 A milestone that adds or changes a list, a batch or a computation over many rows states its query budget: the number of queries at two volumes (it must not grow with the rows), measured in the test, and the response time on the project's volume data set when it has one. A count that grows with the rows is a defect of the milestone, not a later optimisation.
@@ -212,6 +214,8 @@ Each milestone prompt says: tracked files, new ones included, are written with t
 ## 6 bis. Self-review
 
 Before the acceptance check, not after: a fix made after the captures invalidates them, while in this order step 7 proves the code that ships.
+
+Before the self-review, list the business sheets, decisions and sibling tickets created or changed since the ticket was read, and each scenario of the ticket the PR closes: a behaviour the PR changes from what a scenario says (a refusal turned into a block, a format option dropped, a rule moved to another layer) is a named choice in the plan, never a side effect.
 
 One **fresh** subagent follows the `review-diff` skill of this plugin — not a milestone agent, which carries the writer's assumptions, and not sonnet: the reviewer is at least the writer's model. Its prompt gives what `review-diff` asks the caller for:
 
