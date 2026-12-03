@@ -100,7 +100,7 @@ Style `.picked` so the click shows, and `cursor: pointer` on the options. Opened
 
 ## Writing
 
-Short sentences, one idea each. Active voice, the actor named: "The board refuses the document", not "The document is refused". Plain words over jargon, a concrete case over a general rule; a technical term the reader needs stays. This is the discipline of ASD-STE100, applied in the reader's language: the page is in French for a French reader, with the same short sentences.
+Follow ASD-STE100 (Simplified Technical English) at about 80%, adapted to the reader's language: the page is in French for a French reader. Short sentences, precise words, active voice with the actor named ("The board refuses the document", not "The document is refused"). One main idea per sentence. No jargon, no repetition, no vague wording, no needless instruction. Keep the nuances and the details that matter. Give a concrete example when it helps the reader understand.
 
 ## Look
 
