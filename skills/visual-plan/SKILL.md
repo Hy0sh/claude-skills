@@ -22,19 +22,35 @@ The markdown stays the source: agents implement it, review against it, diff it. 
 - Never touch the markdown. A plan that changes gets its page regenerated.
 - In the user's language, whatever the markdown's.
 
+## The page is a tree of statements
+
+Between the header and the choices, the page is a tree of statements, not of headings. Each line is a sentence that can be true or false: "The manager sees her own shop's statements only", never "Access rules".
+
+- **Level 1**: what the user can do or see once the plan ships.
+- **Level 2**: how it works, one statement per mechanism.
+- **Level 3**: where, as `file:line`.
+
+Level 1 read alone is the summary: a reader who stops there knows what the plan delivers. Cut the tree by behaviour the user sees, never by layer: "Saving an empty form shows an error" is one statement, even when it spans a screen, a contract and a table.
+
+Number the statements (1, 1.2, 1.2.3) so that a choice can name one. Each restates a fact of the markdown; a level the markdown has nothing for is left out, and so is a `file:line` it does not give.
+
+One illustration per statement at most: a mockup, a diagram from the menu below, or the real code with its `file:line`. A statement that needs two illustrations is two statements.
+
+How the plan ships (merge order, milestones, shared files) is nothing the user sees: it follows the tree, unnumbered, its titles statements too.
+
 ## What the page can show
 
-The header first, then what this plan is about, and the choices last: the reader decides once they have seen what the plan does and why. Ask what the reader must see to approve it, and give that a diagram; the list below is a menu, not a checklist.
+The header first, then the tree, then how it ships, and the choices last: the reader decides once they have seen what the plan does and why. Ask what the reader must see to believe each statement, and give that an illustration; the list below is a menu of them, not a checklist, and not the order of the page.
 
 1. **Header**: ticket, title, one line of goal, the source markdown's path, then four or five facts as tiles (PRs, size, migrations, estimate, risk), and how many choices wait at the end of the page.
 2. **Rules involved** (business rules, past decisions the plan cites): a strip of small cards, the rule's id and one line each.
 3. **Journey**: what the user will see, as a row of mini-screens (a URL bar, the rows or buttons that matter), the denied cases as red cards underneath.
-4. **What the change touches**: one row per layer (screens, front data, contract, procedures, use cases, repository, tables), each file a box marked created, modified or reused.
+4. **What the change touches**: one row per layer (screens, front data, contract, procedures, use cases, repository, tables), each file a box marked created, modified or reused. It illustrates a statement; it never cuts the page into layers.
 5. **Decisions in the code** (access rules, branching logic): a tree read top to bottom, each question with its answers as labelled branches under it, each outcome a box, with the query count of each branch when the plan gives it. The boxes are HTML (flex or grid, with padding), never SVG text, which does not wrap: a label longer than its box runs into the border at every width. SVG, if any, only draws the connectors between them.
 6. **Merge order and stack**, when other branches are involved: a vertical line of PRs with their state.
 7. **Milestones** as cards; **edge cases** as a grid of situation → behaviour; **shared files** as a matrix across the branches that touch them.
 8. **Open questions** for someone outside (a PO, a client), as one callout.
-9. **Choices to make**, if the plan has any, closing the page: one card each, its options under **the same letters as the markdown** (the user answers against the markdown), the recommended one highlighted, and below them **what each option changes concretely** for a named user or a number. Options only: no field for another answer, the tool that shows the page collects that.
+9. **Choices to make**, if the plan has any, closing the page: one card each, its options under **the same letters as the markdown** (the user answers against the markdown), the recommended one highlighted, and below them **what each option changes concretely** for a named user or a number. Each card names the statement it changes by its number in the tree, as plain text: no `data-choice` or `data-option` on that mention, since the board counts those attributes. Options only: no field for another answer, the tool that shows the page collects that.
 
 Other plans call for other diagrams, in the same style:
 
@@ -81,6 +97,10 @@ document.addEventListener("click", e => {
 ```
 
 Style `.picked` so the click shows, and `cursor: pointer` on the options. Opened on its own, the page reads the same: the click only marks the option.
+
+## Writing
+
+Short sentences, one idea each. Active voice, the actor named: "The board refuses the document", not "The document is refused". Plain words over jargon, a concrete case over a general rule; a technical term the reader needs stays. This is the discipline of ASD-STE100, applied in the reader's language: the page is in French for a French reader, with the same short sentences.
 
 ## Look
 

@@ -36,6 +36,13 @@ code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
 code { background: var(--subtle); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 section { display: flex; flex-direction: column; gap: 18px; }
+section.l2 { padding-left: 18px; border-left: 2px solid var(--line); }
+section.l2 h2 { font-size: 18px; }
+.summary { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 17px; }
+.summary li { display: flex; gap: 12px; }
+.summary li > * { min-width: 0; }
+.summary a { color: inherit; text-decoration: none; }
+.summary b { color: var(--accent); flex: 0 0 16px; }
 .lead { color: var(--muted); }
 
 /* Header */
@@ -229,9 +236,18 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
     </div>
   </header>
 
-  <section>
-    <div class="eyebrow">Ce que verra Léa</div>
-    <h2>Le parcours de la gérante</h2>
+  <section id="tree">
+    <div class="eyebrow">En bref</div>
+    <ol class="summary">
+      <li><b>1</b><a href="#s1">Léa ouvre la liste de ses relevés mensuels, puis le détail de chacun.</a></li>
+      <li><b>2</b><a href="#s2">Léa ne lit jamais le relevé d'une autre boutique.</a></li>
+      <li><b>3</b><a href="#s3">Le nombre de requêtes reste le même à 1 relevé comme à 24, à 6 lignes comme à 500.</a></li>
+    </ol>
+  </section>
+
+  <section id="s1">
+    <div class="eyebrow">1 · Ce que verra Léa</div>
+    <h2>Léa ouvre la liste de ses relevés mensuels, puis le détail de chacun.</h2>
     <div class="scroll">
       <div class="journey">
         <div class="step">
@@ -273,9 +289,10 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
     </div>
   </section>
 
-  <section>
-    <div class="eyebrow">Ce que touche la PR</div>
-    <h2>Couches et fichiers</h2>
+
+  <section id="s1-1" class="l2">
+    <div class="eyebrow">1.1 · Ce que touche la PR</div>
+    <h2>Une seule procédure, <code>releves.find</code>, sert le détail à l'admin et au gérant.</h2>
     <div class="legend"><span><i class="sw new"></i>créé par SHOP-39</span><span><i class="sw mod"></i>modifié (fichier de SHOP-36 ou SHOP-37)</span><span><i class="sw reuse"></i>réutilisé sans changement</span></div>
     <div class="layers">
       <div class="layer"><div class="name">Écrans</div><div class="boxes"><span class="box new">routes/_authenticated/mes-releves/index.tsx</span><span class="box new">mes-releves/$releveId.tsx</span><span class="box new">pages/releves/MesRelevesPage.tsx</span><span class="box mod">ReleveDetailPage.tsx · prop retour</span><span class="box reuse">templates/releve/ReleveDetail.tsx</span><span class="box mod">navigation.ts · /mes-releves</span></div></div>
@@ -290,9 +307,48 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
     <p class="note">Les montants viennent tels quels de <code>releve</code> (SHOP-36), rien n'est recalculé. La procédure de détail passe de <code>admin.releves.find</code> à <code>releves.find</code> : une seule porte pour l'admin et le gérant.</p>
   </section>
 
-  <section>
-    <div class="eyebrow">R7 côté API</div>
-    <h2>Qui peut lire un relevé</h2>
+
+  <section id="s1-2" class="l2">
+    <div class="eyebrow">1.2 · Maquette 1:277</div>
+    <h2>L'écran de Léa s'écarte de la maquette sur cinq points.</h2>
+    <div class="mock">
+      <span>(la capture de la maquette, par le chemin relatif que donne le plan)</span>
+      <span class="hot" style="left:1.1%;top:16.8%;width:15.6%;height:4%"><b>1</b></span>
+      <span class="hot" style="left:77.2%;top:4.1%;width:20.6%;height:3.6%"><b>2</b></span>
+      <span class="hot" style="left:21%;top:18%;width:10%;height:2.4%"><b>3</b></span>
+      <span class="hot" style="left:80%;top:18%;width:10.2%;height:2.4%"><b>4</b></span>
+      <span class="hot" style="left:1.1%;top:94%;width:11.5%;height:3.6%"><b>5</b></span>
+    </div>
+    <ol class="gaps">
+      <li><b>1</b><span>Seule entrée ajoutée à la barre : « Relevés », vers <code>/mes-releves</code>. Commandes, Ma boutique et Stock viennent d'autres US.</span></li>
+      <li><b>2</b><span>Pas d'export CSV (US-032) ni de PDF (US-068) : lot V2.</span></li>
+      <li><b>3</b><span>« 6 commandes livrées » devient « expédiées » : une commande compte le mois de son expédition (SHOP-36, choix 1a).</span></li>
+      <li><b>4</b><span>« prélevé le 10/10/2026 » devient « commissions + cotisation » : aucune source ne fixe de prélèvement.</span></li>
+      <li><b>5</b><span>Le pied de la barre affiche l'e-mail, pas « Léa Martin » : le fournisseur d'identité ne porte pas le nom.</span></li>
+    </ol>
+  </section>
+
+
+  <section id="s1-3" class="l2">
+    <div class="eyebrow">1.3 · Tranché par l'analyste</div>
+    <h2>Chaque cas limite a un comportement fixé.</h2>
+    <div class="cases">
+      <div class="case"><span class="s">Gérant sans relevé</span><span class="r">Liste vide : « Aucun relevé n'a encore été généré pour votre boutique ».</span></div>
+      <div class="case"><span class="s">Boutique sans vente</span><span class="r">Zéro ligne, commissions à 0,00 €, cotisation plancher à 15,00 € (R3).</span></div>
+      <div class="case"><span class="s">Suspendue, sans vente</span><span class="r">Cotisation à 0,00 €, « exonérée » dans le détail (SHOP-36, choix 2a).</span></div>
+      <div class="case"><span class="s">Régénération pendant la lecture</span><span class="r">Même id de relevé, nouveaux montants au rechargement.</span></div>
+      <div class="case"><span class="s">Identifiant mal formé</span><span class="r">BAD_REQUEST affiché comme NOT_FOUND : « Relevé introuvable ».</span></div>
+      <div class="case"><span class="s">Expédiée le 30/09 à 23:30</span><span class="r">Septembre : les bornes du mois sont en heure de Paris.</span></div>
+      <div class="case"><span class="s">Changement de gérant (US-058)</span><span class="r">Le nouveau gérant hérite de tous les relevés, passés compris.</span></div>
+      <div class="case"><span class="s">Tablette en portrait</span><span class="r">La barre garde ses 256 px, le tableau défile dans son conteneur.</span></div>
+      <div class="case"><span class="s">Volume</span><span class="r">12 relevés par an au plus, liste paginée par 20.</span></div>
+    </div>
+  </section>
+
+
+  <section id="s2">
+    <div class="eyebrow">2 · R7 côté API</div>
+    <h2>Léa ne lit jamais le relevé d'une autre boutique.</h2>
     <p class="lead">Arbre de décision de <code>releves.find</code>, avec le nombre de requêtes de chaque branche. Le gérant n'a pas de rôle stocké : il se déduit de <code>boutique.gerant_identity_id</code>.</p>
     <div class="scroll">
       <div class="tree">
@@ -321,9 +377,10 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
     </div>
   </section>
 
-  <section>
-    <div class="eyebrow">Budget de requêtes</div>
-    <h2>Constant quel que soit le volume</h2>
+
+  <section id="s3">
+    <div class="eyebrow">3 · Budget de requêtes</div>
+    <h2>Le nombre de requêtes reste le même à 1 relevé comme à 24, à 6 lignes comme à 500.</h2>
     <div class="budget">
       <div class="brow"><div class="bl">releves.list<small>gérant, à 1 et à 24 relevés</small></div><div class="bars"><i></i><i></i><i class="extra"></i></div><div class="bv">3</div></div>
       <div class="brow"><div class="bl">releves.find · gérant<small>à 6 et à 500 lignes</small></div><div class="bars"><i></i><i></i></div><div class="bv">2</div></div>
@@ -333,9 +390,10 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
     <p class="note">Chaque case est une requête. En ocre, celles qui ne lisent pas le relevé : le <code>count</code> de la pagination et les lectures de rôle. Les specs comptent les requêtes à deux volumes, exigent l'égalité et échouent si le compte vaut zéro.</p>
   </section>
 
+
   <section>
     <div class="eyebrow">Ordre de merge</div>
-    <h2>La pile, état à 14 h 40</h2>
+    <h2>SHOP-39 part en une seule PR, après SHOP-37.</h2>
     <div class="stack">
       <div class="pr done"><span class="dot">1</span><div><div class="t">SHOP-36 PR 1 · date d'expédition et mois clos du seed</div><div class="b">feat/SHOP-36-shipment-date</div></div><span class="pill ok">Revue OK</span></div>
       <div class="pr run"><span class="dot">2</span><div><div class="t">SHOP-36 PR 2 · génération des relevés R2, R3</div><div class="b">feat/SHOP-36-monthly-statements</div></div><span class="pill run">En revue #16</span></div>
@@ -346,9 +404,10 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
     <p class="note">Si la base bouge après sa revue, le worker reporte sa branche avec <code>git rebase --onto</code>.</p>
   </section>
 
+
   <section>
     <div class="eyebrow">Une seule PR, cinq jalons</div>
-    <h2>Jalons</h2>
+    <h2>La PR avance en cinq jalons.</h2>
     <div class="ms">
       <div class="m"><span class="id">M1</span><span class="h">Ouvrir le détail au gérant</span><ul><li><code>find</code> passe à la racine</li><li>filtre R7 dans le use case</li><li>NOT_FOUND hors de sa boutique</li></ul><div class="lay"><span>contrat</span><span>procédure</span><span>use case</span><span>docs</span></div></div>
       <div class="m"><span class="id">M2</span><span class="h">Liste API du gérant</span><ul><li><code>releves.list</code> paginée</li><li>mois décroissant</li><li>page vide pour admin et client</li></ul><div class="lay"><span>contrat</span><span>repository</span><span>use case</span></div></div>
@@ -358,45 +417,10 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
     </div>
   </section>
 
-  <section>
-    <div class="eyebrow">Maquette 1:277</div>
-    <h2>Écarts assumés avec l'écran du gérant</h2>
-    <div class="mock">
-      <span>(la capture de la maquette, par le chemin relatif que donne le plan)</span>
-      <span class="hot" style="left:1.1%;top:16.8%;width:15.6%;height:4%"><b>1</b></span>
-      <span class="hot" style="left:77.2%;top:4.1%;width:20.6%;height:3.6%"><b>2</b></span>
-      <span class="hot" style="left:21%;top:18%;width:10%;height:2.4%"><b>3</b></span>
-      <span class="hot" style="left:80%;top:18%;width:10.2%;height:2.4%"><b>4</b></span>
-      <span class="hot" style="left:1.1%;top:94%;width:11.5%;height:3.6%"><b>5</b></span>
-    </div>
-    <ol class="gaps">
-      <li><b>1</b><span>Seule entrée ajoutée à la barre : « Relevés », vers <code>/mes-releves</code>. Commandes, Ma boutique et Stock viennent d'autres US.</span></li>
-      <li><b>2</b><span>Pas d'export CSV (US-032) ni de PDF (US-068) : lot V2.</span></li>
-      <li><b>3</b><span>« 6 commandes livrées » devient « expédiées » : une commande compte le mois de son expédition (SHOP-36, choix 1a).</span></li>
-      <li><b>4</b><span>« prélevé le 10/10/2026 » devient « commissions + cotisation » : aucune source ne fixe de prélèvement.</span></li>
-      <li><b>5</b><span>Le pied de la barre affiche l'e-mail, pas « Léa Martin » : le fournisseur d'identité ne porte pas le nom.</span></li>
-    </ol>
-  </section>
-
-  <section>
-    <div class="eyebrow">Tranché par l'analyste</div>
-    <h2>Cas limites et lecture retenue</h2>
-    <div class="cases">
-      <div class="case"><span class="s">Gérant sans relevé</span><span class="r">Liste vide : « Aucun relevé n'a encore été généré pour votre boutique ».</span></div>
-      <div class="case"><span class="s">Boutique sans vente</span><span class="r">Zéro ligne, commissions à 0,00 €, cotisation plancher à 15,00 € (R3).</span></div>
-      <div class="case"><span class="s">Suspendue, sans vente</span><span class="r">Cotisation à 0,00 €, « exonérée » dans le détail (SHOP-36, choix 2a).</span></div>
-      <div class="case"><span class="s">Régénération pendant la lecture</span><span class="r">Même id de relevé, nouveaux montants au rechargement.</span></div>
-      <div class="case"><span class="s">Identifiant mal formé</span><span class="r">BAD_REQUEST affiché comme NOT_FOUND : « Relevé introuvable ».</span></div>
-      <div class="case"><span class="s">Expédiée le 30/09 à 23:30</span><span class="r">Septembre : les bornes du mois sont en heure de Paris.</span></div>
-      <div class="case"><span class="s">Changement de gérant (US-058)</span><span class="r">Le nouveau gérant hérite de tous les relevés, passés compris.</span></div>
-      <div class="case"><span class="s">Tablette en portrait</span><span class="r">La barre garde ses 256 px, le tableau défile dans son conteneur.</span></div>
-      <div class="case"><span class="s">Volume</span><span class="r">12 relevés par an au plus, liste paginée par 20.</span></div>
-    </div>
-  </section>
 
   <section>
     <div class="eyebrow">Conflits à prévoir</div>
-    <h2>Fichiers partagés avec SHOP-36 et SHOP-37</h2>
+    <h2>Les conflits avec SHOP-36 et SHOP-37 sont des ajouts côte à côte.</h2>
     <div class="legend"><span><i class="sw cr"></i>crée</span><span><i class="sw ed"></i>modifie</span></div>
     <div class="scroll">
       <table class="share">
@@ -433,6 +457,7 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
         <div class="opt reco" data-choice="1" data-option="a"><span class="l">a</span><span class="t">Visible dès la génération. US-030 ajoutera <code>releve.publie_le</code> et filtrera dessus.<span class="tag">Reco</span></span></div>
         <div class="opt" data-choice="1" data-option="b"><span class="l">b</span><span class="t">Publication minimale dans SHOP-39 : colonne, procédure <code>admin.releves.publier</code>, filtre gérant. Une migration en plus, et aucun bouton « Publier » prévu.</span></div>
         <p class="sees">Avec (a), Léa voit septembre dès que Marc clique « Générer » le 1er octobre, et les nouveaux montants s'il régénère. Avec (b), Léa ne voit rien tant qu'un admin n'a pas appelé l'API.</p>
+        <p class="note">Change l'affirmation <a href="#s1">1</a>.</p>
         <div class="rules"><span class="rule">R7</span><span class="rule">US-030</span></div>
       </article>
       <article class="choice">
@@ -440,6 +465,7 @@ footer { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--lin
         <div class="opt reco" data-choice="2" data-option="a"><span class="l">a</span><span class="t">Il garde l'accès à tous ses relevés. C'est déjà le comportement du rôle gérant, suspendu ou non.<span class="tag">Reco</span></span></div>
         <div class="opt" data-choice="2" data-option="b"><span class="l">b</span><span class="t">Il le perd pendant la suspension : filtre <code>boutique.statut = 'active'</code> sur ses deux lectures.</span></div>
         <p class="sees">Une boutique suspendue honore ses commandes acceptées (D-003) et doit leurs commissions. Avec (b), sa gérante aurait une liste vide alors qu'on lui facture ces montants.</p>
+        <p class="note">Change l'affirmation <a href="#s2">2</a>.</p>
         <div class="rules"><span class="rule">R7</span><span class="rule">D-003</span><span class="rule">R3</span></div>
       </article>
     </div>
