@@ -112,7 +112,7 @@ On **your own isolated stack**, never the human's, never the main stack: copy th
 
 - `bash <this skill>/test-sheet-lib.sh selftest` passes.
 - Run the copy's `totp <login>` and each mid-test command once.
-- Sign in with **each account**, the second factor typed from the printed code, in the headless browser of the `playwright` MCP, with its `browser_*` tools only, never `browser_run_code_unsafe` (it asks the user on every call). A step no `browser_*` tool can do is named in the sheet.
+- Sign in with **each account**, the second factor typed from the printed code, in a headless browser driven by `playwright-cli` (`playwright-cli -s=<session> open|goto|fill|click|screenshot --filename=<full path>`, session closed at the end), never `run-code` nor `--headed`. A step no `playwright-cli` command can do is named in the sheet.
 - Take a screenshot of each screen of the change on that stack, in the state the checklist describes.
 - A line that fails is fixed in the script, then replayed. Never leave a failing line for the human, never add a "if this fails, run…" line: that is a recovery, and it goes into `ts_on_stall`.
 - Stop your stack afterwards.
