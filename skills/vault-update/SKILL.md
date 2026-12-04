@@ -38,7 +38,7 @@ A divergence is the only thing asked: with AskUserQuestion, or, from an orchestr
 
 ## 4. Write, commit, tell
 
-Write with the `obsidian:obsidian-markdown` format:
+Write in Obsidian markdown:
 - frontmatter `type` (regle | decision | piege | preference | reference), `projet` (`commun` or `<x>`), `maj` (today, YYYY-MM-DD);
 - one subject per note, short; link it from its index with `[[...]]` and a one-line hook.
 - An index stays at ~60 lines max: past that, group lines into a sub-note and link it instead.
