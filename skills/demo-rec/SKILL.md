@@ -51,8 +51,9 @@ speed: 1                   # optional: 0.25-4, the whole video, gestures and cap
 labels: {see: "Tu dois voir :"}   # optional: overrides one of the locale's words
 watermark: {text: "© Some Co", position: bottom-right}   # optional: or image: logo.png; a corner of the page, never the band
 layout: ./theme.yaml       # optional (demo-rec >= 0.8.0): captions beside the page instead of under it, see below
+captions: before           # optional (demo-rec >= 0.9.0): before (default) or after the actions, see below
 steps:
-  - caption: what I do, in one sentence     # shown before the actions
+  - caption: what I do, in one sentence     # shown before the actions (after them with captions: after)
     check: AC1                              # optional: the acceptance point this step proves
     do:
       - open: /login
@@ -61,7 +62,10 @@ steps:
       - press: Enter
     see: ["Dashboard"]                      # must be visible at the end, or the step fails
     expect: what the viewer should see      # shown after the actions
+    captions: after                         # optional: overrides the scenario's captions for this step
 ```
+
+**Captions after the actions.** By default a caption shows alone before its actions, so it describes the screen the step starts from. When each step's actions bring the screen its caption names (a slide show advanced by a key, a tour of screens), set `captions: after`: the caption and its `expect` appear together as the last action other than a `wait` plays, while the panel keeps the previous step during the actions. Never work around it with a neutral caption or a step split in two: `check` refuses a step without an action or with an empty caption.
 
 **Layout.** Without `layout`, the captions sit in a band under the page. For a phone-sized app (`viewport: {width: 390, height: 844}`), put them beside it: a layout file shared by the project's scenarios, relative to the scenario, overridable inline (`layout: {file: ./theme.yaml, accent: "#000000"}`).
 
