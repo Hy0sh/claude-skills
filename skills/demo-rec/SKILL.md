@@ -1,6 +1,6 @@
 ---
 name: demo-rec
-description: Use when a web app, or a command line tool through a terminal, has to be filmed doing something — a demo video of a feature, a pull request, a bug reproduction — with `demo-rec`, a Go CLI that plays a declarative YAML scenario headless, checks that each expected text is on screen, and writes an mp4 with captions under the page plus a chapter list. Covers installing it, writing a scenario in its closed vocabulary, the check / rehearse / film cycle, reading its errors, cutting long waits, filming a long demo in parts joined at the end, and the traps of real apps (menus, home-made widgets, native date inputs, iframes, new tabs).
+description: Use when a web app, or a command line tool through a terminal, has to be filmed doing something — a demo video of a feature, a pull request, a bug reproduction — with `demo-rec`, a Go CLI that plays a declarative YAML scenario headless, checks that each expected text is on screen, and writes an mp4 with captions under or beside the page plus a chapter list. Covers installing it, writing a scenario in its closed vocabulary, the check / rehearse / film cycle, reading its errors, cutting long waits, filming a long demo in parts joined at the end, and the traps of real apps (menus, home-made widgets, native date inputs, iframes, new tabs).
 ---
 
 # Filming a web app with demo-rec
@@ -50,6 +50,7 @@ hide: [".dev-toolbar"]     # optional: dev overlays hidden while filming
 speed: 1                   # optional: 0.25-4, the whole video, gestures and captions (2 = twice as fast)
 labels: {see: "Tu dois voir :"}   # optional: overrides one of the locale's words
 watermark: {text: "© Some Co", position: bottom-right}   # optional: or image: logo.png; a corner of the page, never the band
+layout: ./theme.yaml       # optional (demo-rec >= 0.8.0): captions beside the page instead of under it, see below
 steps:
   - caption: what I do, in one sentence     # shown before the actions
     check: AC1                              # optional: the acceptance point this step proves
@@ -61,6 +62,22 @@ steps:
     see: ["Dashboard"]                      # must be visible at the end, or the step fails
     expect: what the viewer should see      # shown after the actions
 ```
+
+**Layout.** Without `layout`, the captions sit in a band under the page. For a phone-sized app (`viewport: {width: 390, height: 844}`), put them beside it: a layout file shared by the project's scenarios, relative to the scenario, overridable inline (`layout: {file: ./theme.yaml, accent: "#000000"}`).
+
+```yaml
+# theme.yaml
+panel: left                          # left, right or bottom (the band)
+size: 1280                           # panel width (its height for bottom)
+background: "#12303a"                # #rrggbb only
+accent: "#5fb3a8"                    # the step line
+text: "#f3efe6"
+title_size: 56                       # the caption, as a title
+text_size: 28                        # the expectation
+canvas: {width: 1920, height: 1080}  # optional: fixed frame, the page centred in what the panel leaves, never scaled
+```
+
+Beside the page, the panel shows the step line, the caption as a title, then `expect` after the actions. `check` refuses a canvas smaller than panel + viewport. Film every part of a `join` with the same layout: `join` refuses mixed ones.
 
 | Action | Use |
 |---|---|
@@ -164,7 +181,7 @@ An accessibility snapshot is for one screen only, the one where a rehearsal just
 
 ## 4. Output
 
-- `demo.mp4`: the page untouched (only a visible cursor and click halo), captions in a band under it, starting once the app shows.
+- `demo.mp4`: the page untouched (only a visible cursor and click halo), captions in a band under it (or in a panel beside it, with `layout`), starting once the app shows.
 - `chapters.md`: step, acceptance point, minute, caption, expectation. It is for you, not for the viewer: the captions already name each step, so hand over the video alone. After `join`, one section per part, on the joined video's minutes.
 - Check one or two frames of key steps before handing the video over, at the minutes `chapters.md` gives (`ffmpeg -ss <t> -i demo.mp4 -frames:v 1 f.png`, then read the image).
 - Still frames hide motion: stray cursor moves only show in a moving excerpt. For the parts rich in gestures, watch a short excerpt, or at least count the `hover` of their scenario — more than a handful usually means time was bought with gestures instead of `wait`.
